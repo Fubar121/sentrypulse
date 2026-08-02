@@ -1,0 +1,104 @@
+#!/usr/bin/python3
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-License-Identifier: MPL-2.0
+
+"""Narrow execution helper for SentryPulse process and service controls.
+
+The helper accepts only validated numeric process identities and validated systemd
+service unit names. It deliberately provides no generic shell or command mode.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import re
+import signal
+import subprocess
+import sys
+from pathlib import Path
+
+UNIT_PATTERN = re.compile(r"^[A-Za-z0-9@_.:+-]+\.service$")
+ALLOWED_SIGNALS = {"TERM": signal.SIGTERM, "KILL": signal.SIGKILL}
+ALLOWED_SERVICE_OPERATIONS = {"start", "stop", "restart", "enable", "disable"}
+
+
+def process_start_ticks(pid: int) -> int:
+    text = Path(f"/proc/{pid}/stat").read_text(encoding="utf-8", errors="replace")
+    close = text.rfind(")")
+    if close < 0:
+        raise RuntimeError("Could not parse process identity.")
+    # Fields after the command name begin with field 3. starttime is field 22,
+    # therefore index 19 in the remaining sequence.
+    fields = text[close + 2 :].split()
+    if len(fields) <= 19:
+        raise RuntimeError("Process identity is incomplete.")
+    return int(fields[19])
+
+
+def control_process(args: argparse.Namespace) -> int:
+    pid = int(args.pid)
+    if pid <= 1:
+        raise RuntimeError("PID 1 and invalid process identifiers are protected.")
+    if pid in {os.getpid(), os.getppid()}:
+        raise RuntimeError("The control helper will not terminate itself or its caller.")
+    expected = int(args.start_ticks)
+    current = process_start_ticks(pid)
+    if current != expected:
+        raise RuntimeError("The selected process ended or its PID was reused. Refresh Live Monitor and try again.")
+    sig = ALLOWED_SIGNALS.get(args.signal)
+    if sig is None:
+        raise RuntimeError("Unsupported signal requested.")
+    os.kill(pid, sig)
+    return 0
+
+
+def valid_unit(unit: str) -> bool:
+    return bool(UNIT_PATTERN.fullmatch(unit)) and ".." not in unit and "/" not in unit
+
+
+def control_service(args: argparse.Namespace) -> int:
+    if args.scope not in {"system", "user"}:
+        raise RuntimeError("Unsupported service scope.")
+    if args.operation not in ALLOWED_SERVICE_OPERATIONS:
+        raise RuntimeError("Unsupported service operation.")
+    if not valid_unit(args.unit):
+        raise RuntimeError("Invalid service unit name.")
+    command = ["systemctl"]
+    if args.scope == "user":
+        command.append("--user")
+    command.extend([args.operation, args.unit])
+    completed = subprocess.run(command, check=False)
+    return int(completed.returncode)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="sentrypulse-control-helper")
+    subparsers = parser.add_subparsers(dest="mode", required=True)
+
+    process = subparsers.add_parser("process")
+    process.add_argument("--pid", required=True, type=int)
+    process.add_argument("--start-ticks", required=True, type=int)
+    process.add_argument("--signal", required=True, choices=sorted(ALLOWED_SIGNALS))
+
+    service = subparsers.add_parser("service")
+    service.add_argument("--scope", required=True, choices=("system", "user"))
+    service.add_argument("--operation", required=True, choices=sorted(ALLOWED_SERVICE_OPERATIONS))
+    service.add_argument("--unit", required=True)
+    return parser
+
+
+def main() -> int:
+    args = build_parser().parse_args()
+    try:
+        if args.mode == "process":
+            return control_process(args)
+        return control_service(args)
+    except (OSError, RuntimeError, ValueError) as exc:
+        print(f"SentryPulse control blocked: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

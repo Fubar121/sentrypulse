@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-License-Identifier: MPL-2.0
+
+set -euo pipefail
+
+AUTOSTART_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/autostart"
+CONFIG_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}"
+CONFIG_DIR="$CONFIG_ROOT/sentrypulse"
+LEGACY_CONFIG_DIR="$CONFIG_ROOT/zorin-mission-control"
+NEW_FILE="$AUTOSTART_DIR/sentrypulse-health.desktop"
+LEGACY_FILE="$AUTOSTART_DIR/zorin-mission-control-health.desktop"
+OLD_SYSTEM_CHECK="$AUTOSTART_DIR/system-check-alert.desktop"
+SETTINGS_FILE="$CONFIG_DIR/settings.json"
+mkdir -p "$AUTOSTART_DIR" "$CONFIG_DIR"
+
+if [[ ! -f "$SETTINGS_FILE" && -f "$LEGACY_CONFIG_DIR/settings.json" ]]; then
+    cp -p "$LEGACY_CONFIG_DIR/settings.json" "$SETTINGS_FILE"
+    chmod 0600 "$SETTINGS_FILE"
+fi
+
+for old_file in "$LEGACY_FILE" "$OLD_SYSTEM_CHECK"; do
+    if [[ -f "$old_file" ]]; then
+        backup="$old_file.disabled-by-sentrypulse-$(date +%Y%m%d-%H%M%S)"
+        mv "$old_file" "$backup"
+        echo "Disabled an older startup notifier and saved it as:"
+        echo "  $backup"
+    fi
+done
+
+cat > "$NEW_FILE" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=SentryPulse Health
+Comment=Run a grouped workstation health notification after login
+Exec=sentrypulse-health --startup --notify
+Icon=io.sentrypulse.app
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+DESKTOP
+chmod 0644 "$NEW_FILE"
+
+python3 - "$SETTINGS_FILE" <<'PY'
+import json, os, sys, tempfile
+path = sys.argv[1]
+try:
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+except (OSError, ValueError, TypeError):
+    data = {}
+data["startup_notification"] = True
+os.makedirs(os.path.dirname(path), exist_ok=True)
+fd, tmp = tempfile.mkstemp(prefix=".settings.", dir=os.path.dirname(path))
+with os.fdopen(fd, "w", encoding="utf-8") as handle:
+    json.dump(data, handle, indent=2)
+    handle.write("\n")
+os.chmod(tmp, 0o600)
+os.replace(tmp, path)
+PY
+
+echo "SentryPulse startup health notification enabled."
+echo "Test it with: sentrypulse-health --notify"

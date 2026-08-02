@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# This Source Code Form is subject to the terms of the Mozilla Public
+# License, v. 2.0. If a copy of the MPL was not distributed with this
+# file, You can obtain one at https://mozilla.org/MPL/2.0/.
+# SPDX-License-Identifier: MPL-2.0
+
+set -euo pipefail
+CONFIG_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}"
+AUTOSTART_DIR="$CONFIG_ROOT/autostart"
+CONFIG_DIR="$CONFIG_ROOT/sentrypulse"
+LEGACY_CONFIG_DIR="$CONFIG_ROOT/zorin-mission-control"
+FILE="$AUTOSTART_DIR/sentrypulse-health.desktop"
+LEGACY_FILE="$AUTOSTART_DIR/zorin-mission-control-health.desktop"
+SETTINGS_FILE="$CONFIG_DIR/settings.json"
+rm -f "$FILE" "$LEGACY_FILE"
+mkdir -p "$CONFIG_DIR"
+if [[ ! -f "$SETTINGS_FILE" && -f "$LEGACY_CONFIG_DIR/settings.json" ]]; then
+    cp -p "$LEGACY_CONFIG_DIR/settings.json" "$SETTINGS_FILE"
+    chmod 0600 "$SETTINGS_FILE"
+fi
+python3 - "$SETTINGS_FILE" <<'PY'
+import json, os, sys, tempfile
+path = sys.argv[1]
+try:
+    with open(path, encoding="utf-8") as handle:
+        data = json.load(handle)
+except (OSError, ValueError, TypeError):
+    data = {}
+data["startup_notification"] = False
+os.makedirs(os.path.dirname(path), exist_ok=True)
+fd, tmp = tempfile.mkstemp(prefix=".settings.", dir=os.path.dirname(path))
+with os.fdopen(fd, "w", encoding="utf-8") as handle:
+    json.dump(data, handle, indent=2)
+    handle.write("\n")
+os.chmod(tmp, 0o600)
+os.replace(tmp, path)
+PY
+
+echo "SentryPulse startup health notification disabled."

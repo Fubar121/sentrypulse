@@ -1,0 +1,27 @@
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="34" y1="24" x2="222" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff8759"/>
+      <stop offset="0.52" stop-color="#e95f3a"/>
+      <stop offset="1" stop-color="#7a3828"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="80" y1="65" x2="177" y2="191" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff8ee" stop-opacity="0.98"/>
+      <stop offset="1" stop-color="#f0ddc8" stop-opacity="0.90"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#38170f" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+  <rect x="14" y="14" width="228" height="228" rx="54" fill="url(#bg)"/>
+  <path d="M42 82c19-31 50-49 86-49 36 0 68 18 86 49" fill="none" stroke="#ffd9bf" stroke-width="9" stroke-linecap="round" opacity="0.52"/>
+  <circle cx="128" cy="129" r="78" fill="#542719" opacity="0.36"/>
+  <circle cx="128" cy="129" r="67" fill="url(#glass)" filter="url(#shadow)"/>
+  <circle cx="128" cy="129" r="51" fill="none" stroke="#8e4936" stroke-width="6" opacity="0.95"/>
+  <path d="M128 78v19M128 161v19M77 129h19M160 129h19" stroke="#8e4936" stroke-width="7" stroke-linecap="round"/>
+  <path d="M88 137h19l10-27 17 50 13-31h22" fill="none" stroke="#e95f3a" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="128" cy="129" r="8" fill="#6f3427"/>
+  <circle cx="199" cy="64" r="18" fill="#5bd18a" stroke="#fff8ee" stroke-width="7"/>
+  <path d="M64 202h128" stroke="#ffd9bf" stroke-width="8" stroke-linecap="round" opacity="0.7"/>
+</svg>

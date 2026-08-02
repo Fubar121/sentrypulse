@@ -1,0 +1,17 @@
+Package: sentrypulse
+Version: 1.9.4
+Section: utils
+Priority: optional
+Architecture: all
+Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-4.0, gir1.2-adw-1 (>= 1.2), policykit-1
+Recommends: libnotify-bin, libcanberra-gtk3-module, alsa-utils, speech-dispatcher, espeak-ng
+Provides: zorin-mission-control
+Replaces: zorin-mission-control (<< 1.4.0~)
+Breaks: zorin-mission-control (<< 1.4.0~)
+Maintainer: SentryPulse Project
+Description: Intelligent workstation health, protection and control centre
+ SentryPulse is a safety-first GTK4 and Libadwaita control centre for Linux
+ workstations, currently packaged for Debian and Ubuntu-family systems. It
+ combines system monitoring, core health diagnostics, maintenance awareness,
+ adaptive evidence-based recommendations, reports, notifications and
+ supervised local-first AI Control in one interface.

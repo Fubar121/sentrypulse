@@ -1,0 +1,838 @@
+/* SPDX-License-Identifier: MPL-2.0 */
+/* This Source Code Form is subject to the Mozilla Public License, v. 2.0. */
+
+window {
+  background: @window_bg_color;
+}
+
+.app-header {
+  min-height: 60px;
+  background: alpha(@headerbar_bg_color, 0.97);
+  border-bottom: 1px solid alpha(@borders, 0.55);
+}
+
+.app-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.app-subtitle,
+.page-subtitle,
+.section-detail,
+.card-detail,
+.hero-detail,
+.assistant-copy,
+.card-hint {
+  color: alpha(@window_fg_color, 0.68);
+}
+
+.app-subtitle {
+  font-size: 12px;
+}
+
+.top-navigation-wrap {
+  min-height: 44px;
+}
+
+.top-navigation {
+  padding: 4px;
+  border-radius: 12px;
+  background: alpha(@window_fg_color, 0.045);
+  border: 1px solid alpha(@borders, 0.5);
+}
+
+.nav-tab {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.nav-tab:hover {
+  background: alpha(@window_fg_color, 0.06);
+}
+
+.nav-tab:checked {
+  color: @accent_fg_color;
+  background: @accent_bg_color;
+  box-shadow: 0 2px 8px alpha(black, 0.14);
+}
+
+.assistant-tab {
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 12px;
+}
+
+.secondary-tabs {
+  padding: 3px;
+  border-radius: 10px;
+  background: alpha(@window_fg_color, 0.035);
+}
+
+.secondary-tabs button {
+  min-height: 32px;
+  border-radius: 8px;
+  padding: 0 11px;
+}
+
+.header-status {
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.header-status.healthy,
+.status-badge.healthy {
+  color: #0d6b3b;
+  background: alpha(#57d68d, 0.22);
+}
+
+.header-status.informational,
+.status-badge.informational {
+  color: #1768a6;
+  background: alpha(#62b4ef, 0.22);
+}
+
+.header-status.attention,
+.status-badge.attention {
+  color: #815500;
+  background: alpha(#f5c451, 0.25);
+}
+
+.header-status.warning,
+.status-badge.warning {
+  color: #984d00;
+  background: alpha(#ff9f43, 0.23);
+}
+
+.header-status.critical,
+.status-badge.critical {
+  color: #a12626;
+  background: alpha(#ff6666, 0.22);
+}
+
+.header-status.unknown,
+.status-badge.unknown,
+.status-badge.not-configured {
+  color: alpha(@window_fg_color, 0.68);
+  background: alpha(@window_fg_color, 0.08);
+}
+
+.page-title {
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.page-subtitle {
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.section-detail {
+  font-size: 12px;
+}
+
+.hero-card,
+.status-card,
+.assistant-panel,
+.info-panel,
+.preference-row,
+.activity-row {
+  border-radius: 16px;
+  background: @card_bg_color;
+  border: 1px solid alpha(@borders, 0.55);
+  box-shadow: 0 3px 12px alpha(black, 0.07);
+}
+
+.hero-card {
+  padding: 24px;
+  background-image: linear-gradient(120deg, alpha(@accent_bg_color, 0.13), alpha(@card_bg_color, 0.98));
+}
+
+.eyebrow {
+  color: @accent_color;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.hero-title {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.hero-detail {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.score-ring {
+  min-width: 132px;
+  min-height: 132px;
+  padding: 12px;
+  border-radius: 999px;
+  border: 7px solid alpha(@accent_bg_color, 0.76);
+  background: alpha(@card_bg_color, 0.82);
+}
+
+.score-number {
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.score-caption {
+  color: alpha(@window_fg_color, 0.62);
+  font-size: 12px;
+}
+
+.status-card {
+  padding: 17px;
+  min-height: 145px;
+}
+
+.card-icon {
+  color: @accent_color;
+}
+
+.card-title,
+.panel-title,
+.banner-title {
+  font-weight: 800;
+}
+
+.card-value {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.card-detail {
+  font-size: 12px;
+}
+
+.card-hint {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-badge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.action-bar {
+  padding: 12px;
+  border-radius: 14px;
+  background: alpha(@window_fg_color, 0.035);
+  border: 1px solid alpha(@borders, 0.45);
+}
+
+.action-bar flowboxchild {
+  padding: 0;
+}
+
+.info-panel,
+.preference-row,
+.activity-row {
+  padding: 15px;
+}
+
+.assistant-panel {
+  padding: 20px;
+}
+
+.assistant-response {
+  background: alpha(@window_fg_color, 0.025);
+  border: 1px solid alpha(@borders, 0.45);
+  border-radius: 12px;
+}
+
+.status-footer {
+  background: alpha(@headerbar_bg_color, 0.95);
+  color: alpha(@window_fg_color, 0.65);
+  border-top: 1px solid alpha(@borders, 0.5);
+  font-size: 11px;
+}
+
+.status-footer progressbar {
+  min-width: 150px;
+}
+
+.bell-badge {
+  min-width: 18px;
+  min-height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  color: white;
+  background: #d43d3d;
+  font-weight: 800;
+  font-size: 10px;
+}
+
+.inline-banner {
+  margin: 0 18px 8px 18px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border-left: 5px solid @accent_bg_color;
+  background: @card_bg_color;
+  box-shadow: 0 3px 12px alpha(black, 0.08);
+}
+
+.inline-banner.healthy { border-left-color: #2fa86b; }
+.inline-banner.informational { border-left-color: #318bd0; }
+.inline-banner.attention { border-left-color: #d19a20; }
+.inline-banner.warning { border-left-color: #e77521; }
+.inline-banner.critical { border-left-color: #d43d3d; }
+
+.banner-message {
+  color: alpha(@window_fg_color, 0.7);
+  font-size: 12px;
+}
+
+.notification-panel {
+  background: @popover_bg_color;
+}
+
+.notification-list row {
+  border-bottom: 1px solid alpha(@borders, 0.38);
+}
+
+.notification-dot {
+  font-size: 10px;
+  color: alpha(@window_fg_color, 0.45);
+}
+
+.notification-dot.healthy { color: #2fa86b; }
+.notification-dot.informational { color: #318bd0; }
+.notification-dot.attention { color: #d19a20; }
+.notification-dot.warning { color: #e77521; }
+.notification-dot.critical { color: #d43d3d; }
+
+.notification-title {
+  font-size: 13px;
+}
+
+.notification-title.unread {
+  font-weight: 900;
+}
+
+.notification-body,
+.notification-time,
+.empty-state {
+  color: alpha(@window_fg_color, 0.64);
+}
+
+.notification-body {
+  font-size: 12px;
+}
+
+.notification-time {
+  font-size: 10px;
+}
+
+/* AI Control */
+.ai-control-row,
+.ai-plan-card {
+  border-radius: 14px;
+  background: alpha(@window_fg_color, 0.035);
+  border: 1px solid alpha(@borders, 0.5);
+}
+
+.ai-control-row {
+  padding: 13px;
+}
+
+.ai-plan-card {
+  padding: 16px;
+}
+
+.ai-step-number {
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 999px;
+  color: @accent_fg_color;
+  background: @accent_bg_color;
+  font-weight: 900;
+}
+
+.risk-badge {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.risk-low {
+  color: #0d6b3b;
+  background: alpha(#57d68d, 0.22);
+}
+
+.risk-medium {
+  color: #815500;
+  background: alpha(#f5c451, 0.25);
+}
+
+.risk-high {
+  color: #a12626;
+  background: alpha(#ff6666, 0.22);
+}
+
+.command-preview {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: alpha(@window_fg_color, 0.055);
+  border: 1px solid alpha(@borders, 0.45);
+  font-family: monospace;
+  font-size: 11px;
+}
+
+.empty-plan {
+  padding: 22px;
+  border-radius: 14px;
+  color: alpha(@window_fg_color, 0.64);
+  background: alpha(@window_fg_color, 0.025);
+  border: 1px dashed alpha(@borders, 0.7);
+}
+
+/* Live Monitor */
+.live-metric-card,
+.live-list-panel,
+.live-process-list,
+.ai-recommendation-row,
+.about-details {
+  border-radius: 14px;
+  background: @card_bg_color;
+  border: 1px solid alpha(@borders, 0.5);
+}
+
+.live-metric-card {
+  min-height: 142px;
+  padding: 16px;
+  box-shadow: 0 3px 12px alpha(black, 0.06);
+}
+
+.live-metric-value {
+  font-size: 20px;
+  font-weight: 850;
+}
+
+.live-summary {
+  padding: 14px 16px;
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 700;
+  background: alpha(@accent_bg_color, 0.08);
+  border: 1px solid alpha(@accent_bg_color, 0.22);
+}
+
+.live-list-panel {
+  padding: 15px;
+}
+
+.live-process-list {
+  padding: 6px;
+}
+
+.live-process-row {
+  min-height: 34px;
+  padding: 5px 8px;
+  border-radius: 8px;
+}
+
+.live-process-row:hover {
+  background: alpha(@window_fg_color, 0.045);
+}
+
+.live-column-heading {
+  color: alpha(@window_fg_color, 0.62);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+/* Contextual AI controls */
+.ai-recommendation-row {
+  min-height: 58px;
+  padding: 10px 12px;
+  background: alpha(@window_fg_color, 0.025);
+}
+
+/* About */
+.about-title {
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.about-version {
+  color: @accent_color;
+  font-weight: 800;
+}
+
+.about-details {
+  padding: 14px 18px;
+  color: alpha(@window_fg_color, 0.72);
+}
+
+/* SentryPulse 1.6 history and comparison views */
+.history-chart-card {
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid alpha(@borders, 0.85);
+    background: alpha(@card_bg_color, 0.92);
+}
+
+.chart-summary {
+    font-size: 0.88rem;
+    color: alpha(@window_fg_color, 0.72);
+}
+
+.health-change-row {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid alpha(@borders, 0.75);
+    background: alpha(@card_bg_color, 0.88);
+}
+
+/* SentryPulse 1.7 visual system ------------------------------------------ */
+
+button {
+  border-radius: 10px;
+}
+
+entry,
+textview,
+scrollbar,
+progressbar trough {
+  border-radius: 10px;
+}
+
+.page-title,
+.app-title,
+.section-title,
+.panel-title,
+.card-title {
+  letter-spacing: 0.12px;
+}
+
+.status-card:hover,
+.live-metric-card:hover,
+.activity-row:hover {
+  box-shadow: 0 5px 18px alpha(black, 0.11);
+  border-color: alpha(@accent_color, 0.34);
+}
+
+.sentinel-launch {
+  color: #d98534;
+}
+
+.sentinel-theme {
+  background: #091116;
+  color: #e8efe9;
+}
+
+.sentinel-theme .app-header,
+.sentinel-theme .status-footer {
+  background: #101a20;
+  border-color: alpha(#d98534, 0.30);
+}
+
+.sentinel-theme .top-navigation,
+.sentinel-theme .secondary-tabs,
+.sentinel-theme .action-bar {
+  background: alpha(#d98534, 0.07);
+  border-color: alpha(#d98534, 0.22);
+}
+
+.sentinel-theme .hero-card,
+.sentinel-theme .status-card,
+.sentinel-theme .assistant-panel,
+.sentinel-theme .info-panel,
+.sentinel-theme .preference-row,
+.sentinel-theme .activity-row,
+.sentinel-theme .live-metric-card,
+.sentinel-theme .history-chart-card {
+  background: #111d23;
+  border-color: alpha(#d98534, 0.25);
+  box-shadow: 0 4px 18px alpha(black, 0.25);
+}
+
+.sentinel-theme .hero-card {
+  background-image: linear-gradient(120deg, alpha(#d98534, 0.16), #111d23);
+}
+
+.sentinel-theme .card-icon,
+.sentinel-theme .eyebrow,
+.sentinel-theme .card-hint {
+  color: #e99a4f;
+}
+
+.sentinel-theme .nav-tab:checked {
+  color: #07100d;
+  background: #e99a4f;
+}
+
+/* Full Sentinel Mode ---------------------------------------------------- */
+
+.sentinel-mode,
+.sentinel-root {
+  background: #050b0f;
+  color: #dce9e2;
+}
+
+.sentinel-header {
+  min-height: 68px;
+  padding: 10px 18px;
+  background: #0b151b;
+  border-bottom: 1px solid alpha(#e99a4f, 0.34);
+}
+
+.sentinel-title {
+  color: #f2a45b;
+  font-size: 18px;
+  font-weight: 900;
+  letter-spacing: 2.2px;
+}
+
+.sentinel-kicker {
+  color: alpha(#b9d7c7, 0.68);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.1px;
+}
+
+.sentinel-panel {
+  padding: 18px;
+  border-radius: 16px;
+  background: #0d181e;
+  border: 1px solid alpha(#2ee690, 0.22);
+  box-shadow: 0 7px 30px alpha(black, 0.34);
+}
+
+.sentinel-section-title {
+  color: #f2a45b;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.sentinel-score {
+  color: #46e69a;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2.0px;
+}
+
+.sentinel-metric-row {
+  padding: 8px 4px;
+  border-bottom: 1px solid alpha(#dce9e2, 0.08);
+}
+
+.sentinel-metric-name {
+  color: alpha(#dce9e2, 0.58);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.0px;
+}
+
+.sentinel-metric-value {
+  color: #dce9e2;
+  font-family: monospace;
+  font-weight: 800;
+}
+
+.sentinel-button {
+  color: #dce9e2;
+  background: alpha(#dce9e2, 0.06);
+  border: 1px solid alpha(#dce9e2, 0.15);
+}
+
+.sentinel-button:hover {
+  background: alpha(#f2a45b, 0.13);
+  border-color: alpha(#f2a45b, 0.42);
+}
+
+.sentinel-briefing {
+  color: #cfe3d8;
+  background: #071116;
+  border: 1px solid alpha(#2ee690, 0.18);
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.sentinel-approval {
+  color: #f2a45b;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.0px;
+}
+
+/* Sentinel HUD redesign 1.7.2 ----------------------------------------- */
+.sentinel-root { background: #02070a; color: #d7dde0; }
+.sentinel-header { min-height: 54px; padding: 6px 18px; background: #020608; border-bottom: 1px solid alpha(#ff3b12, .45); }
+.sentinel-brand, .sentinel-brand-accent { font-size: 24px; font-weight: 900; letter-spacing: 1.4px; }
+.sentinel-brand { color: #e9edef; }
+.sentinel-brand-accent, .sentinel-mode-title { color: #ff2817; }
+.sentinel-wave { color: #ff4c17; font-size: 24px; }
+.sentinel-mode-title { font-size: 15px; font-weight: 900; letter-spacing: 1.8px; }
+.sentinel-clock { color: #aab2b7; font-family: monospace; font-size: 12px; }
+.sentinel-exit, .sentinel-kill { min-height: 34px; padding: 0 18px; border-radius: 5px; font-weight: 800; }
+.sentinel-exit { color: #ff6a2a; background: alpha(#ff330e,.04); border: 1px solid #d83a14; }
+.sentinel-kill { color: white; background: #8e1111; border: 1px solid #aa1717; }
+.sentinel-section-band { padding: 6px 8px; border-bottom: 1px solid alpha(#a9b0b4,.14); }
+.sentinel-section-title, .sentinel-card-title { color: #dbe0e2; font-size: 12px; font-weight: 800; letter-spacing: 1px; }
+.sentinel-metric-card, .sentinel-panel, .sentinel-log-panel { padding: 8px 10px; border-radius: 6px; background: #071014; border: 1px solid alpha(#71818a,.24); box-shadow: none; }
+.sentinel-card-icon { color: #dbe0e2; }
+.sentinel-value-cpu { color: #ff2a18; font-size: 23px; font-weight: 700; }
+.sentinel-value-memory, .sentinel-value-temperature { color: #ff8a12; font-size: 21px; font-weight: 700; }
+.sentinel-value-disk { color: #66d431; font-size: 21px; font-weight: 700; }
+.sentinel-value-network { color: #28a7ff; font-size: 16px; font-weight: 700; }
+.sentinel-value-sub { color: #9ba7ad; font-size: 11px; }
+.sentinel-core-title { color: #e8ecee; font-size: 17px; font-weight: 800; letter-spacing: 1.8px; }
+.sentinel-observing { color: #ff7b12; font-size: 14px; font-weight: 800; letter-spacing: 1.1px; }
+.sentinel-log { color: #aeb6ba; background: #050b0e; font-family: monospace; font-size: 12px; }
+.sentinel-live, .sentinel-nominal { color: #68d83a; font-size: 11px; font-weight: 800; letter-spacing: .6px; }
+.sentinel-status-name { color: #b5bdc1; font-size: 12px; }
+.sentinel-status-value { color: #66d431; font-size: 12px; font-weight: 800; }
+.sentinel-permission { color: #6bdc36; font-size: 12px; font-weight: 800; }
+.sentinel-pending-big { color: #68d83a; font-size: 26px; font-weight: 800; }
+.sentinel-action { min-height: 36px; color: #dfe4e6; background: #081115; border: 1px solid alpha(#77858c,.28); border-radius: 4px; }
+.sentinel-action:hover { border-color: alpha(#ff3b12,.65); background: alpha(#ff3b12,.08); }
+.sentinel-footer { min-height: 38px; padding: 4px 22px; border-top: 1px solid alpha(#ff3b12,.25); background: #020608; }
+.sentinel-footnote { color: #777f84; font-family: monospace; font-size: 11px; }
+
+.sentinel-side-scroll { background: transparent; }
+.sentinel-side-scroll scrollbar { min-width: 6px; }
+.sentinel-action-label { color: #dfe4e6; font-size: 12px; font-weight: 700; }
+
+/* 1.9 adaptive recommendation cards */
+.status-pill {
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.82em;
+  font-weight: 700;
+  background: alpha(@accent_bg_color, 0.14);
+}
+.status-pill.attention { color: #d97706; }
+.status-pill.informational { color: #3584e4; }
+
+/* SentryPulse 1.9.2: permanent Sentinel command rail */
+.sentinel-command-bar {
+  min-height: 62px;
+  padding: 8px 14px;
+  border-top: 1px solid alpha(#ff3b12,.42);
+  background: #020608;
+}
+.sentinel-command-action {
+  min-height: 42px;
+  padding: 4px 10px;
+  color: #dfe4e6;
+  background: #081115;
+  border: 1px solid alpha(#77858c,.32);
+  border-radius: 5px;
+}
+.sentinel-command-action:hover { border-color: alpha(#ff3b12,.72); background: alpha(#ff3b12,.10); }
+.sentinel-command-status {
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid alpha(#77858c,.24);
+  border-radius: 5px;
+  background: alpha(#071014,.92);
+}
+.sentinel-command-state { color: #ff9b22; font-weight: 800; letter-spacing: .5px; }
+.sentinel-command-approvals { color: #68d83a; font-weight: 800; }
+
+/* SentryPulse 1.9.3: responsive Sentinel layout ------------------------- */
+.sentinel-body-scroll { background: transparent; }
+.sentinel-body-scroll scrollbar { min-width: 6px; min-height: 6px; }
+
+.sentinel-layout-standard .sentinel-header {
+  min-height: 48px;
+  padding: 4px 12px;
+}
+.sentinel-layout-standard .sentinel-metric-card,
+.sentinel-layout-standard .sentinel-panel,
+.sentinel-layout-standard .sentinel-log-panel {
+  padding: 6px 8px;
+}
+.sentinel-layout-standard .sentinel-command-bar {
+  min-height: 54px;
+  padding: 6px 10px;
+}
+.sentinel-layout-standard .sentinel-command-action {
+  min-height: 36px;
+  padding: 2px 8px;
+}
+
+.sentinel-layout-compact .sentinel-header,
+.sentinel-layout-narrow .sentinel-header {
+  min-height: 42px;
+  padding: 3px 9px;
+}
+.sentinel-layout-compact .sentinel-brand,
+.sentinel-layout-compact .sentinel-brand-accent,
+.sentinel-layout-narrow .sentinel-brand,
+.sentinel-layout-narrow .sentinel-brand-accent {
+  font-size: 19px;
+}
+.sentinel-layout-compact .sentinel-mode-title,
+.sentinel-layout-narrow .sentinel-mode-title {
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.sentinel-layout-compact .sentinel-metric-card,
+.sentinel-layout-compact .sentinel-panel,
+.sentinel-layout-compact .sentinel-log-panel,
+.sentinel-layout-narrow .sentinel-metric-card,
+.sentinel-layout-narrow .sentinel-panel,
+.sentinel-layout-narrow .sentinel-log-panel {
+  padding: 5px 7px;
+}
+.sentinel-layout-compact .sentinel-command-bar,
+.sentinel-layout-narrow .sentinel-command-bar {
+  min-height: 48px;
+  padding: 5px 7px;
+}
+.sentinel-layout-compact .sentinel-command-action,
+.sentinel-layout-narrow .sentinel-command-action,
+.sentinel-layout-compact .sentinel-exit,
+.sentinel-layout-compact .sentinel-kill,
+.sentinel-layout-narrow .sentinel-exit,
+.sentinel-layout-narrow .sentinel-kill {
+  min-height: 34px;
+  padding: 1px 7px;
+}
+.sentinel-layout-compact .sentinel-command-status {
+  min-height: 34px;
+  padding: 0 8px;
+}
+.sentinel-layout-compact .sentinel-footnote { font-size: 9px; }
+.sentinel-layout-narrow .sentinel-command-action {
+  min-width: 34px;
+}
+
+.sentinel-layout-large .sentinel-body-scroll { background: transparent; }
+
+/* SentryPulse 1.9.4: work-area-safe responsive shell -------------------- */
+.sentinel-layout-standard .sentinel-command-bar,
+.sentinel-layout-large .sentinel-command-bar { min-height: 46px; padding: 4px 8px; }
+.sentinel-layout-compact .sentinel-command-bar { min-height: 0; padding: 4px 6px; }
+.sentinel-layout-narrow .sentinel-command-bar { min-height: 0; padding: 3px 5px; }
+.sentinel-layout-compact .sentinel-command-status { min-height: 28px; padding: 0 6px; }
+.sentinel-layout-standard .sentinel-command-action,
+.sentinel-layout-large .sentinel-command-action { min-height: 32px; padding: 1px 7px; }
+.sentinel-layout-compact .sentinel-command-action,
+.sentinel-layout-narrow .sentinel-command-action { min-height: 30px; padding: 0 6px; }
+.sentinel-layout-compact .sentinel-exit,
+.sentinel-layout-compact .sentinel-kill,
+.sentinel-layout-narrow .sentinel-exit,
+.sentinel-layout-narrow .sentinel-kill { min-height: 30px; padding: 0 8px; }
+.sentinel-layout-compact .sentinel-metric-card,
+.sentinel-layout-narrow .sentinel-metric-card { padding: 4px 6px; }

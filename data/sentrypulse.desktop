@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: MPL-2.0
+[Desktop Entry]
+Type=Application
+Name=SentryPulse
+GenericName=System Control Center
+Comment=Monitor, protect and brief your Linux workstation
+Exec=sentrypulse
+Icon=io.sentrypulse.app
+Terminal=false
+Categories=System;Settings;Utility;
+Keywords=security;backup;firewall;health;performance;monitor;processes;firmware;recovery;AI;Linux;Sentinel;telemetry;
+StartupNotify=true
+StartupWMClass=io.sentrypulse.app
+X-GNOME-UsesNotifications=true
+DBusActivatable=false
