@@ -17,70 +17,26 @@
   <launchable type="desktop-id">sentrypulse.desktop</launchable>
   <provides><binary>sentrypulse</binary></provides>
   <content_rating type="oars-1.1" />
-  <update_contact>sentrypulse-project_AT_users.noreply.github.com</update_contact>
+  <url type="homepage">https://github.com/Fubar121/sentrypulse</url>
+  <url type="bugtracker">https://github.com/Fubar121/sentrypulse/issues</url>
+  <url type="vcs-browser">https://github.com/Fubar121/sentrypulse</url>
+  <url type="help">https://github.com/Fubar121/sentrypulse/blob/main/README.md</url>
+  <update_contact>Fubar121_AT_users.noreply.github.com</update_contact>
   <releases>
-    <release version="1.9.4" date="2026-08-02">
-      <description><p>Fixes Sentinel work-area fitting with continuous responsive sizing and a reflowing command rail.</p></description>
-    </release>
-    <release version="1.9.4" date="2026-08-02">
+    <release version="1.9.5" date="2026-08-02">
       <description>
         <ul>
-          <li>Reworks Sentinel Mode around a permanent bottom command rail.</li>
-          <li>Moves quick actions and emergency controls into always-visible positions.</li>
-          <li>Removes duplicate health status and unnecessary side-column scrolling.</li>
-          <li>Improves AppStream license, developer, content-rating, and release metadata.</li>
+          <li>Adds complete Debian homepage, source, issue-tracker and maintainer metadata.</li>
+          <li>Repairs duplicate AppStream release entries and documents the MPL-2.0 project license.</li>
+          <li>Adds repository-ready installation documentation and a signed APT publishing toolkit.</li>
         </ul>
       </description>
     </release>
+    <release version="1.9.4" date="2026-08-02">
+      <description><p>Fixes Sentinel work-area fitting with continuous responsive sizing and a reflowing command rail.</p></description>
+    </release>
     <release version="1.9.2" date="2026-08-02">
       <description><p>Moves Sentinel quick actions and emergency controls into a permanent command rail and improves package metadata.</p></description>
-    </release>
-    <release version="1.9.1" date="2026-08-02">
-      <description>
-        <p>Introduces provider-neutral adaptive recommendations, a streamlined monitoring-first interface, and removes optional software checklists from the default experience.</p>
-      </description>
-    </release>
-    <release version="1.8.0" date="2026-07-31">
-      <description><p>Adds offline push-to-talk, local speech output, spoken briefings, voice privacy controls, and seamless state-aware Sentinel animation.</p></description>
-    </release>
-    <release version="1.7.2" date="2026-07-31">
-      <description><p>Polishes Sentinel Mode by minimizing the main window after Sentinel appears, restoring it safely on exit, preserving a pre-existing minimized state, and adding a default-on preference for the behavior.</p></description>
-    </release>
-    <release version="1.7.0" date="2026-07-30">
-      <description><p>Adopts MPL-2.0 with origin and dependency notices, introduces a unified theme framework and visual polish, and adds the supervised full-screen Sentinel Mode foundation with live telemetry, written briefings, Exit and Kill Agent controls.</p></description>
-    </release>
-    <release version="1.6.1" date="2026-07-30">
-      <description><p>Fixes notification clearing stalls by moving atomic persistence off the GTK main thread and eliminating duplicate list rebuilds.</p></description>
-    </release>
-    <release version="1.6.0" date="2026-07-30">
-      <description><p>Adds bounded current-session history graphs, GPU telemetry, sustained threshold alerts, identity-safe process history, two-snapshot health comparisons, richer diagnostic bundles, and removes redundant navigation and update buttons.</p></description>
-    </release>
-    <release version="1.5.0" date="2026-07-30">
-      <description><p>Connects local AI to current Live Monitor evidence, adds identity-checked and approval-gated process controls, adds system and user service inspection and management, and improves runtime icon matching.</p></description>
-    </release>
-    <release version="1.4.1" date="2026-07-30">
-      <description><p>Replaces distro-specific phone controls with desktop-aware Phone Integration detection and recommendations for Zorin Connect, GSConnect and KDE Connect, and adds platform-adapter groundwork.</p></description>
-    </release>
-    <release version="1.4.0" date="2026-07-30">
-      <description><p>Renames the application and Debian package to SentryPulse, migrates existing preferences and audit data, preserves legacy command compatibility, and removes distro-specific product branding.</p></description>
-    </release>
-    <release version="1.3.0" date="2026-07-30">
-      <description><p>Adds the original built-in Live Monitor, direct registered controls beneath AI answers, a new application icon, an About window and a functional non-silent software update checker.</p></description>
-    </release>
-    <release version="1.2.1" date="2026-07-30">
-      <description><p>Fixes collapsed text and restore-guide windows, and recognizes both current and legacy OpenSnitch daemon service names with clearer GUI-versus-daemon reporting.</p></description>
-    </release>
-    <release version="1.2.0" date="2026-07-30">
-      <description><p>Adds a full Preferences and Tools centre for AI, backups, add-ons and updates, plus more precise Timeshift, Syncthing and OpenSnitch state reporting.</p></description>
-    </release>
-    <release version="1.1.1" date="2026-07-30">
-      <description><p>Fixes the AI permission selector so its current value and choices remain visible on compact GTK layouts.</p></description>
-    </release>
-    <release version="1.1.0" date="2026-07-30">
-      <description><p>Adds supervised AI Control with permission levels, deterministic registered-action plans, exact command previews, explicit approval, risk and rollback guidance, an append-only audit trail and Kill Agent locking.</p></description>
-    </release>
-    <release version="1.0.0" date="2026-07-29">
-      <description><p>First complete release with top-tabbed modules, secondary navigation, persistent notifications, task activity, preferences, expanded diagnostics, safe actions, reports and optional Ollama integration.</p></description>
     </release>
   </releases>
 </component>

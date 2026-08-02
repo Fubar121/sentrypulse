@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://fubar121.github.io/sentrypulse
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/sentrypulse-archive-keyring.gpg

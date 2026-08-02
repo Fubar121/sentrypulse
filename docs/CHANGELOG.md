@@ -1,4 +1,11 @@
-# SentryPulse changelog
+# Changelog
+
+## 1.9.5 - 2026-08-02
+
+- Enriches Debian and AppStream project, license, source, issue and maintainer metadata.
+- Removes duplicate AppStream release records.
+- Adds standalone-install documentation and signed APT repository publishing tools.
+
 
 ## 1.9.2 - 2026-08-02
 

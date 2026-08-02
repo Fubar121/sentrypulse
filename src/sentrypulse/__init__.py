@@ -5,6 +5,6 @@
 
 """SentryPulse application package."""
 
-__version__ = "1.9.4"
+__version__ = "1.9.5"
 APP_ID = "io.sentrypulse.app"
 APP_NAME = "SentryPulse"

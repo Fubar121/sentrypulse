@@ -16,7 +16,7 @@ from sentrypulse import util
 def test_sentrypulse_identity_is_complete() -> None:
     assert APP_NAME == "SentryPulse"
     assert APP_ID == "io.sentrypulse.app"
-    assert __version__ == "1.9.4"
+    assert __version__ == "1.9.5"
 
     root = Path(__file__).parents[1]
     desktop = (root / "data" / "sentrypulse.desktop").read_text()

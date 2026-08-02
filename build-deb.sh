@@ -5,7 +5,7 @@
 set -euo pipefail
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VERSION="1.9.4"
+VERSION="1.9.5"
 BUILD_DIR="${PROJECT_DIR}/build/package-root"
 DIST_DIR="${PROJECT_DIR}/dist"
 OUTPUT="${DIST_DIR}/sentrypulse_${VERSION}_all.deb"
@@ -39,6 +39,8 @@ install -m 644 "${PROJECT_DIR}/data/io.sentrypulse.app.metainfo.xml" "${BUILD_DI
 install -m 644 "${PROJECT_DIR}/data/icons/io.sentrypulse.app.svg" "${BUILD_DIR}/usr/share/icons/hicolor/scalable/apps/io.sentrypulse.app.svg"
 ln -s io.sentrypulse.app.svg "${BUILD_DIR}/usr/share/icons/hicolor/scalable/apps/com.zorinmissioncontrol.app.svg"
 install -m 644 "${PROJECT_DIR}/docs/README.md" "${BUILD_DIR}/usr/share/doc/sentrypulse/README.md"
+install -m 644 "${PROJECT_DIR}/docs/INSTALL.md" "${BUILD_DIR}/usr/share/doc/sentrypulse/INSTALL.md"
+install -m 644 "${PROJECT_DIR}/REPOSITORY-SETUP.md" "${BUILD_DIR}/usr/share/doc/sentrypulse/REPOSITORY-SETUP.md"
 install -m 644 "${PROJECT_DIR}/docs/CHANGELOG.md" "${BUILD_DIR}/usr/share/doc/sentrypulse/CHANGELOG.md"
 install -m 644 "${PROJECT_DIR}/docs/LICENSE" "${BUILD_DIR}/usr/share/doc/sentrypulse/LICENSE"
 install -m 644 "${PROJECT_DIR}/CONTRIBUTORS.md" "${BUILD_DIR}/usr/share/doc/sentrypulse/CONTRIBUTORS.md"
