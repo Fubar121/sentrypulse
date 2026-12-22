@@ -6,18 +6,6 @@
 - Removes duplicate AppStream release records.
 - Adds standalone-install documentation and signed APT repository publishing tools.
 
-
-## 1.9.2 - 2026-08-02
-
-- Replaces the wasted Sentinel footer area with a permanent bottom command rail.
-- Moves System Briefing, Refresh Telemetry, Open Action Plan, and Push to Talk into the command rail.
-- Moves Exit Sentinel and Kill Agent into the always-visible right side of the command rail.
-- Removes the duplicate All Systems Nominal indicator and the unnecessary right-column Quick Actions panel.
-- Expands AppStream metadata with developer, license, content-rating, release, support, and installation details.
-- Adds a repository publishing plan for future signed APT updates.
-
-# Changelog
-
 ## 1.9.4 - 2026-08-02
 
 - Removed fixed child minimums that could force maximized Sentinel windows beneath desktop panels and docks.
@@ -32,6 +20,15 @@
 - Added a body-level scrolling fallback so controls cannot be clipped on small screens or high display scaling.
 - Added adaptive core, log, side-column, command-rail and sparkline sizing.
 - Added compact icon-only command actions in the narrowest layout while retaining tooltips and emergency controls.
+
+## 1.9.2 - 2026-08-02
+
+- Replaces the wasted Sentinel footer area with a permanent bottom command rail.
+- Moves System Briefing, Refresh Telemetry, Open Action Plan, and Push to Talk into the command rail.
+- Moves Exit Sentinel and Kill Agent into the always-visible right side of the command rail.
+- Removes the duplicate All Systems Nominal indicator and the unnecessary right-column Quick Actions panel.
+- Expands AppStream metadata with developer, license, content-rating, release, support, and installation details.
+- Adds a repository publishing plan for future signed APT updates.
 
 ## 1.9.1 - 2026-08-02
 
