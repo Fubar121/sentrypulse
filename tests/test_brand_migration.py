@@ -21,7 +21,7 @@ def test_sentrypulse_identity_is_complete() -> None:
     root = Path(__file__).parents[1]
     desktop = (root / "data" / "sentrypulse.desktop").read_text()
     control = (root / "packaging" / "DEBIAN" / "control").read_text()
-    ui = (root / "src" / "sentrypulse" / "ui.py").read_text()
+    ui = "".join(p.read_text() for p in sorted((root / "src" / "sentrypulse").glob("ui*.py")))
 
     assert "Name=SentryPulse" in desktop
     assert "Exec=sentrypulse" in desktop

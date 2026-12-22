@@ -9,7 +9,7 @@ def test_voice_callback_has_single_glib_handoff():
 
 def test_sentinel_startup_setting_is_safe_and_opt_in():
     settings = Path('src/sentrypulse/settings.py').read_text()
-    ui = Path('src/sentrypulse/ui.py').read_text()
+    ui = Path('src/sentrypulse/ui.py').read_text() + Path('src/sentrypulse/ui_dialogs.py').read_text()
     assert '"sentinel_launch_on_startup": False' in settings
     assert 'Launch directly into Sentinel Mode' in ui
     assert '_launch_sentinel_on_startup' in ui

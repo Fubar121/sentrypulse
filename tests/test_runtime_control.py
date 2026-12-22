@@ -147,9 +147,11 @@ def test_live_context_contains_compact_process_evidence() -> None:
 
 
 def test_ui_exposes_process_and_service_controls() -> None:
-    source = (Path(__file__).parents[1] / "src" / "sentrypulse" / "ui.py").read_text()
-    assert '("services", "Services", services_scroll)' in source
-    assert "def _request_process_action" in source
-    assert "def _show_service_control" in source
-    assert "def _queue_runtime_action" in source
-    assert '"Include Live Monitor evidence"' in source
+    pkg = Path(__file__).parents[1] / "src" / "sentrypulse"
+    live_source = (pkg / "ui_live_monitor.py").read_text()
+    dialogs_source = (pkg / "ui_dialogs.py").read_text()
+    assert '("services", "Services", services_scroll)' in live_source
+    assert "def _request_process_action" in live_source
+    assert "def _show_service_control" in live_source
+    assert "def _queue_runtime_action" in live_source
+    assert '"Include Live Monitor evidence"' in dialogs_source

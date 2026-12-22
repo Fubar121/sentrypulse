@@ -102,12 +102,14 @@ def test_install_recommendations_can_be_disabled() -> None:
 def test_preferences_center_is_visible_and_sectioned() -> None:
     from pathlib import Path
 
-    ui_source = (Path(__file__).parents[1] / "src" / "sentrypulse" / "ui.py").read_text()
+    pkg = Path(__file__).parents[1] / "src" / "sentrypulse"
+    ui_source = (pkg / "ui_dialogs.py").read_text()
+    nav_source = (pkg / "ui.py").read_text()
     assert 'header.set_title_widget(Gtk.Label(label="Preferences & Tools"))' in ui_source
     assert 'stack.set_vexpand(True)' in ui_source
     assert 'stack.add_titled(ai_scroll, "ai", "AI Control")' in ui_source
     assert 'stack.add_titled(recommendations_scroll, "recommendations", "Recommendations")' in ui_source
-    assert '("recommendations", "Recommendations", "starred-symbolic")' in ui_source
+    assert '("recommendations", "Recommendations", "starred-symbolic")' in nav_source
     assert 'stack.add_titled(updates_scroll, "updates", "Updates")' in ui_source
 
 

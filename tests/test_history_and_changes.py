@@ -85,10 +85,13 @@ def test_health_comparison_reports_observed_improvement() -> None:
 
 
 def test_ui_removes_duplicate_header_update_and_exposes_history() -> None:
-    source = (Path(__file__).parents[1] / "src" / "sentrypulse" / "ui.py").read_text()
-    header = source[source.index("def _build_header"):source.index("def _build_navigation")]
+    pkg = Path(__file__).parents[1] / "src" / "sentrypulse"
+    ui_source = (pkg / "ui.py").read_text()
+    live_source = (pkg / "ui_live_monitor.py").read_text()
+    dialogs_source = (pkg / "ui_dialogs.py").read_text()
+    header = ui_source[ui_source.index("def _build_header"):ui_source.index("def _build_navigation")]
     assert "Check for SentryPulse updates" not in header
     assert 'about.set_tooltip_text("About, release notes and SentryPulse updates")' in header
-    assert '("history", "History & alerts", history_scroll)' in source
-    assert 'label="What changed?"' in source
-    assert 'stack.add_titled(monitor_scroll, "monitor", "Live Monitor")' in source
+    assert '("history", "History & alerts", history_scroll)' in live_source
+    assert 'label="What changed?"' in ui_source
+    assert 'stack.add_titled(monitor_scroll, "monitor", "Live Monitor")' in dialogs_source

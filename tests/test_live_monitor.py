@@ -41,17 +41,22 @@ def test_byte_and_rate_formatting() -> None:
 
 
 def test_ui_contains_direct_recommendation_controls_and_about() -> None:
-    source = (Path(__file__).parents[1] / "src" / "sentrypulse" / "ui.py").read_text()
+    pkg = Path(__file__).parents[1] / "src" / "sentrypulse"
+    source = (pkg / "ui.py").read_text()
+    ai_source = (pkg / "ui_ai_control.py").read_text()
+    dialogs_source = (pkg / "ui_dialogs.py").read_text()
     assert 'label="Suggested controls"' in source
-    assert 'primary_label = "Install"' in source
+    assert 'primary_label = "Install"' in ai_source
     assert 'label="Ignore"' in source
     assert 'label="Build full plan"' in source
-    assert 'def _show_about' in source
-    assert 'def _check_application_update' in source
+    assert 'def _show_about' in dialogs_source
+    assert 'def _check_application_update' in dialogs_source
 
 
 def test_live_monitor_is_a_top_level_page() -> None:
-    source = (Path(__file__).parents[1] / "src" / "sentrypulse" / "ui.py").read_text()
+    pkg = Path(__file__).parents[1] / "src" / "sentrypulse"
+    source = (pkg / "ui.py").read_text()
+    live_source = (pkg / "ui_live_monitor.py").read_text()
     assert '("monitor", "Live Monitor", "utilities-system-monitor-symbolic")' in source
     assert 'self.stack.add_named(self._live_monitor_page(), "monitor")' in source
-    assert 'def _live_monitor_page' in source
+    assert 'def _live_monitor_page' in live_source
